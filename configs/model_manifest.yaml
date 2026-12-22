@@ -1,10 +1,11 @@
 # ModelScope 高速权重清单（支持 --profile 5090d / a100）
 profiles:
   a100:
-    description: "NVIDIA A100 80GB (Ampere sm_80) — 避开 FP8/NVFP4，全链路原生 INT8-ConvRot"
+    description: "NVIDIA A100 80GB (Ampere sm_80) — 避开 FP8/NVFP4，全链路原生 INT8-ConvRot（含未剪枝满血旗舰档）"
     models:
       - text_enc_qwen3vl_int8
       - dit_hybrid_int8
+      - dit_fl2va_full_int8
       - video_vae_fp16
       - audio_vae_fp32
       - lora_fl2v_4step_v1_3
