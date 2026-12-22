@@ -1,0 +1,13 @@
+name: effects_tvc
+description: "高奢商业 TVC / 官方特效 Embeddings / Pika Flex 电影大片"
+aspect_ratio: "16:9"
+default_mode: "t2va"
+default_resolution: "1080p"
+lora_name: "MiniMax_h3/lightx2v/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors"
+lora_strength: 0.85
+shift_video: 12.0
+shift_audio: 3.0
+steps: 14
+transition_step: 9
+prompt_prefix: "国际顶奢商业TVC大片质感，极致光影折射与慢动作物理细节，电影级配色。"
+audio_hint: "影院级空间声场特效音与低沉高级品牌旁白。"

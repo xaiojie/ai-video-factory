@@ -1,0 +1,99 @@
+# ModelScope 高速权重清单（支持 --profile 5090d / a100）
+profiles:
+  a100:
+    description: "NVIDIA A100 80GB (Ampere sm_80) — 避开 FP8/NVFP4，全链路原生 INT8-ConvRot"
+    models:
+      - text_enc_qwen3vl_int8
+      - dit_hybrid_int8
+      - video_vae_fp16
+      - audio_vae_fp32
+      - lora_fl2v_4step_v1_3
+      - lora_ref2v_4step_v1_0
+      - lora_fl2v_8step_v1_2
+      - upscaler_lms_v0_1
+      - flashvsr_v1_1_all
+  5090d:
+    description: "NVIDIA RTX 5090D / 5090 32GB (Blackwell sm_120) — 原生 NVFP4 + INT8/FP8 满血生态"
+    models:
+      - text_enc_qwen3vl_nvfp4
+      - dit_fl2va_pruned_int8
+      - dit_ref2va_pruned_int8
+      - video_vae_fp16
+      - audio_vae_fp32
+      - lora_fl2v_4step_v1_3
+      - lora_ref2v_4step_v1_0
+      - lora_fl2v_8step_v1_2
+      - upscaler_lms_v0_1
+      - flashvsr_v1_1_all
+
+artifacts:
+  text_enc_qwen3vl_int8:
+    repo: "Comfy-Org/MiniMax-H3"
+    remote_path: "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+    local_rel: "text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+    size_gb: 25.28
+  text_enc_qwen3vl_nvfp4:
+    repo: "Comfy-Org/MiniMax-H3"
+    remote_path: "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    local_rel: "text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    size_gb: 14.61
+  dit_hybrid_int8:
+    repo: "alex191/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors"
+    remote_path: "minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors"
+    local_rel: "diffusion_models/MiniMax-H3/Comfy-Org/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors"
+    size_gb: 19.53
+  dit_fl2va_pruned_int8:
+    repo: "Comfy-Org/MiniMax-H3"
+    remote_path: "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    local_rel: "diffusion_models/MiniMax-H3/Comfy-Org/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    size_gb: 19.53
+  dit_ref2va_pruned_int8:
+    repo: "Comfy-Org/MiniMax-H3"
+    remote_path: "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+    local_rel: "diffusion_models/MiniMax-H3/Comfy-Org/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+    size_gb: 19.53
+  dit_fl2va_full_int8:
+    repo: "Comfy-Org/MiniMax-H3"
+    remote_path: "diffusion_models/minimax_h3_fl2va_int8_convrot.safetensors"
+    local_rel: "diffusion_models/MiniMax-H3/Comfy-Org/minimax_h3_fl2va_int8_convrot.safetensors"
+    size_gb: 31.70
+  video_vae_fp16:
+    repo: "Comfy-Org/MiniMax-H3"
+    remote_path: "vae/minimax_h3_video_vae_fp16.safetensors"
+    local_rel: "vae/MiniMaxH3/minimax_h3_video_vae_fp16.safetensors"
+    size_gb: 4.85
+  audio_vae_fp32:
+    repo: "Comfy-Org/MiniMax-H3"
+    remote_path: "vae/minimax_h3_audio_vae_fp32.safetensors"
+    local_rel: "vae/MiniMaxH3/minimax_h3_audio_vae_fp32.safetensors"
+    size_gb: 0.56
+  lora_fl2v_4step_v1_3:
+    repo: "lightx2v/Minimax-h3-Turbo"
+    remote_path: "minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors"
+    local_rel: "loras/MiniMax_h3/lightx2v/minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors"
+    size_gb: 1.82
+  lora_ref2v_4step_v1_0:
+    repo: "lightx2v/Minimax-h3-Turbo"
+    remote_path: "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+    local_rel: "loras/MiniMax_h3/lightx2v/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+    size_gb: 1.82
+  lora_fl2v_8step_v1_2:
+    repo: "lightx2v/Minimax-h3-Turbo"
+    remote_path: "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors"
+    local_rel: "loras/MiniMax_h3/lightx2v/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors"
+    size_gb: 1.97
+  upscaler_lms_v0_1:
+    repo: "alex191/h3_upscaler_lms_v0.1_fp32.safetensors"
+    remote_path: "h3_upscaler_lms_v0.1_fp32.safetensors"
+    local_rel: "latent_upscale_models/h3_upscaler_lms_v0.1.safetensors"
+    size_gb: 1.29
+  flashvsr_v1_1_all:
+    repo: "poiu00197/FlashVSR-v1.1"
+    files:
+      - {remote_path: "config.json", local_rel: "FlashVSR-v1.1/config.json"}
+      - {remote_path: "model_index.json", local_rel: "FlashVSR-v1.1/model_index.json"}
+      - {remote_path: "TCDecoder.ckpt", local_rel: "FlashVSR-v1.1/TCDecoder.ckpt"}
+      - {remote_path: "Wan2.1_VAE.pth", local_rel: "FlashVSR-v1.1/Wan2.1_VAE.pth"}
+      - {remote_path: "LQ_proj_in.ckpt", local_rel: "FlashVSR-v1.1/LQ_proj_in.ckpt"}
+      - {remote_path: "diffusion_pytorch_model_streaming_dmd.safetensors", local_rel: "FlashVSR-v1.1/diffusion_pytorch_model_streaming_dmd.safetensors"}
+    size_gb: 6.47

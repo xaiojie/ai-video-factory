@@ -1,0 +1,13 @@
+name: guoman_anime_9x16
+description: "国风玄幻/日漫竖屏 9:16 动态漫剧（高精 2.5D 渲染 + 热血声优配音）"
+aspect_ratio: "9:16"
+default_mode: "t2va"
+default_resolution: "1080p"
+lora_name: "MiniMax_h3/lightx2v/minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors"
+lora_strength: 0.85
+shift_video: 12.0
+shift_audio: 3.0
+steps: 10
+transition_step: 7
+prompt_prefix: "竖屏9:16顶级2.5D国风动画电影渲染质感，电影体积光，衣袂发丝流畅，动画口型与声优配音严丝合缝。"
+audio_hint: "极具穿透力的专业动画声优配音，清越技能特效音与澎湃配乐。"

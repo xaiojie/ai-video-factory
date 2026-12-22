@@ -1,0 +1,13 @@
+name: drama_continuous_16x9
+description: "16:9 电影感连续短剧（Ref2VA 锁角 + Video VAE FP16 + FlashVSR 1080P）"
+aspect_ratio: "16:9"
+default_mode: "ref2va"
+default_resolution: "1080p"
+lora_name: "MiniMax_h3/lightx2v/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+lora_strength: 0.85
+shift_video: 12.0
+shift_audio: 3.0
+steps: 10
+transition_step: 7
+prompt_prefix: "横屏16:9电影级短剧实拍，35mm宽银幕光影与浅景深，人物微表情和中文对白口型精准自然。"
+audio_hint: "清晰电影级人物对白收音，细腻环境拟音，克制高级的戏剧弦乐铺底。"

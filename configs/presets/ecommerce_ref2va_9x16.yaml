@@ -1,0 +1,13 @@
+name: ecommerce_ref2va_9x16
+description: "电商带货竖屏 9:16（支持三图主体锁定 + 7.3s 黄金短窗续写 + 1080P 超分）"
+aspect_ratio: "9:16"
+default_mode: "director_continuous"
+default_resolution: "1080p"
+lora_name: "MiniMax_h3/lightx2v/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+lora_strength: 0.85
+shift_video: 12.0
+shift_audio: 3.0
+steps: 8
+second_pass_high_steps: 3
+prompt_prefix: "竖屏9:16高清商业带货实拍，柔和专业柔光打光，人物皮肤细腻、持物稳定、口型清晰同步。"
+audio_hint: "近场清晰专业麦克风人声为主，轻微交互拟音，极轻快现代商业轻音乐铺底。"

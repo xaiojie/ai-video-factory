@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Environment & local DB/runtime outputs
+.env
+data/
+outputs/
+*.db
+*.sqlite3
+*.log
+
+# Large binary media & weights (never commit to Git)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.safetensors
+*.ckpt
+*.pth
+*.bin
+*.gguf
+*.tar
+*.tgz
+
+# OS
+.DS_Store
+Thumbs.db
