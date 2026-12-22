@@ -33,10 +33,31 @@ PROFILES: dict[str, WorkerProfile] = {
         unet_ref2va="MiniMax-H3/Comfy-Org/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
         clip="MiniMaxH3/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
     ),
+    "5090": WorkerProfile(
+        unet_fl2va="MiniMax-H3/Comfy-Org/minimax_h3_fl2va_pruned_fp8_scaled.safetensors",
+        unet_ref2va="MiniMax-H3/Comfy-Org/minimax_h3_ref2va_pruned_fp8_scaled.safetensors",
+        clip="MiniMaxH3/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    ),
+    "4090": WorkerProfile(
+        unet_fl2va="MiniMax-H3/Comfy-Org/minimax_h3_fl2va_pruned_fp8_scaled.safetensors",
+        unet_ref2va="MiniMax-H3/Comfy-Org/minimax_h3_ref2va_pruned_fp8_scaled.safetensors",
+        clip="MiniMaxH3/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        flashvsr_tile_size=256,
+    ),
     "a100": WorkerProfile(
         unet_fl2va="MiniMax-H3/Comfy-Org/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors",
         unet_ref2va="MiniMax-H3/Comfy-Org/minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors",
         clip="MiniMaxH3/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    ),
+    "h100": WorkerProfile(
+        unet_fl2va="MiniMax-H3/Comfy-Org/minimax_h3_fl2va_pruned_fp8_scaled.safetensors",
+        unet_ref2va="MiniMax-H3/Comfy-Org/minimax_h3_ref2va_pruned_fp8_scaled.safetensors",
+        clip="MiniMaxH3/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    ),
+    "pro6000": WorkerProfile(
+        unet_fl2va="MiniMax-H3/Comfy-Org/minimax_h3_fl2va_int8_convrot.safetensors",
+        unet_ref2va="MiniMax-H3/Comfy-Org/minimax_h3_ref2va_int8_convrot.safetensors",
+        clip="MiniMaxH3/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
     ),
 }
 
