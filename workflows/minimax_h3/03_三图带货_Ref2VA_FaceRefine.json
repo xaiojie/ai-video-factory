@@ -1,0 +1,165 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "13": {
+    "class_type": "PathchSageAttentionKJ",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "sage_attention": "auto",
+      "allow_compile": false
+    }
+  },
+  "14": {
+    "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "31": {
+    "class_type": "MiniMaxH3DirectorFaceRefine",
+    "inputs": {
+      "bd_grp_face_detect": "脸部检测设置",
+      "detector": "bbox\\face_yolov8m.pt",
+      "confidence": 0.35,
+      "crop_factor": 2.5,
+      "canvas_width": 768,
+      "canvas_height": 768,
+      "canvas_mode": "auto_capped_768",
+      "select": "largest_face",
+      "bd_grp_face_sample": "采样设置",
+      "denoise": 0.35,
+      "steps": 4,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "seed_mode": "inherit",
+      "bd_grp_face_paste": "贴回设置",
+      "paste_region": "face_only",
+      "mask_dilation": 16,
+      "feather": 24,
+      "colour_match": 1.0,
+      "blend": 1.0
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "video_vae": [
+        "5",
+        0
+      ],
+      "audio_vae": [
+        "6",
+        0
+      ],
+      "clip": [
+        "4",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 509309,
+      "frame_rate": 24.0,
+      "width": 704,
+      "height": 1280,
+      "ref_max_size": 1280,
+      "total_frames": 311,
+      "timeline_data": "{\"version\": 5, \"editMode\": \"segment\", \"timelineMode\": \"prompt_batch\", \"totalFrames\": 311, \"frameRate\": 24, \"width\": 704, \"height\": 1280, \"refMaxSize\": 1280, \"global\": {\"taskType\": \"r2v — 参考主体生视频(Reference to Video)\", \"prompt\": \"\", \"refs\": [], \"refAudios\": []}, \"output\": {\"mode\": \"fixed\", \"width\": 704, \"height\": 1280, \"maxExportFrames\": 0, \"exportMode\": \"all\", \"audioMode\": \"generate\", \"continuityEnabled\": true, \"continuityOverlapFrames\": 39, \"continuityMode\": \"guide\", \"continuityKeepTail\": false}, \"runSelectEnabled\": false, \"runSelection\": [], \"segments\": [{\"id\": \"g03_s1\", \"start\": 0, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"主体定义：<Picture 1> 是时尚精致的中国女博主；<Picture 2> 是翡翠绿配香槟金圆柱形便携意式咖啡机；<Picture 3> 是阳光洒满的白色大理石北欧厨房。无屏幕字幕，无水印文字。 在 <Picture 3> 阳光温暖的白色大理石北欧厨房中近景，<Picture 1> 女博主灿烂自然微笑，优雅拿起台面上的 <Picture 2> 翡翠金便携咖啡机向镜头展示细节，流利热情中文普通话口播：“早八人的高级仪式感来啦！快看这台翡翠金便携意式咖啡机，轻巧机身质感直接拉满！”音效：近场清亮人声，轻快高端晨间爵士钢琴。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g03_blogger.png\", \"type\": \"input\", \"subfolder\": \"\"}, {\"index\": 1, \"imageFile\": \"g03_coffee.png\", \"type\": \"input\", \"subfolder\": \"\"}, {\"index\": 2, \"imageFile\": \"g03_kitchen.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g03_s2\", \"start\": 136, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"主体定义：<Picture 1> 是时尚精致的中国女博主；<Picture 2> 是翡翠绿配香槟金圆柱形便携意式咖啡机；<Picture 3> 是阳光洒满的白色大理石北欧厨房。无屏幕字幕，无水印文字。 无缝延续同一厨房镜头与温暖晨光，<Picture 1> 女博主轻按 <Picture 2> 咖啡机顶部按钮点亮暖金光环，浓郁意式浓缩伴随绵密金黄油脂注入玻璃杯，女博主满意微笑流利中文口播：“轻轻一键萃出绵密金黄油脂，无论在家还是出差旅行，随时喝到咖啡馆级现磨拿铁！”音效：柔和咖啡萃取声，清晰热情女声。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g03_blogger.png\", \"type\": \"input\", \"subfolder\": \"\"}, {\"index\": 1, \"imageFile\": \"g03_coffee.png\", \"type\": \"input\", \"subfolder\": \"\"}, {\"index\": 2, \"imageFile\": \"g03_kitchen.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}]}",
+      "bd_grp_advanced": "高级采样",
+      "steps": 8,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能",
+      "clear_vram_between_segments": false,
+      "clear_vram_before_refine": false,
+      "clear_vram_before_face_refine": true,
+      "cache_frames_codec": "raw",
+      "export_source_images": false,
+      "export_pre_face_refine": false,
+      "cache_name": "golden_g03_coffee_3ref_fr",
+      "clear_vram_before_decode": false,
+      "face_refine": [
+        "31",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "audio": [
+        "20",
+        1
+      ],
+      "fps": [
+        "20",
+        2
+      ]
+    }
+  },
+  "22": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "21",
+        0
+      ],
+      "filename_prefix": "golden_raw/g03_coffee_3ref_fr",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

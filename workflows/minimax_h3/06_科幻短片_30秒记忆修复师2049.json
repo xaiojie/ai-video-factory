@@ -1,0 +1,136 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "60": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "13": {
+    "class_type": "PathchSageAttentionKJ",
+    "inputs": {
+      "model": [
+        "60",
+        0
+      ],
+      "sage_attention": "auto",
+      "allow_compile": false
+    }
+  },
+  "14": {
+    "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "video_vae": [
+        "5",
+        0
+      ],
+      "audio_vae": [
+        "6",
+        0
+      ],
+      "clip": [
+        "4",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 509602,
+      "frame_rate": 24.0,
+      "width": 1280,
+      "height": 704,
+      "ref_max_size": 1280,
+      "total_frames": 719,
+      "timeline_data": "{\"version\": 5, \"editMode\": \"segment\", \"timelineMode\": \"prompt_batch\", \"totalFrames\": 719, \"frameRate\": 24, \"width\": 1280, \"height\": 704, \"refMaxSize\": 1280, \"global\": {\"taskType\": \"r2v — 参考主体生视频(Reference to Video)\", \"prompt\": \"\", \"refs\": [], \"refAudios\": []}, \"output\": {\"mode\": \"fixed\", \"width\": 1280, \"height\": 704, \"maxExportFrames\": 0, \"exportMode\": \"all\", \"audioMode\": \"generate\", \"continuityEnabled\": true, \"continuityOverlapFrames\": 39, \"continuityMode\": \"guide\", \"continuityKeepTail\": false}, \"runSelectEnabled\": false, \"runSelection\": [], \"segments\": [{\"id\": \"g06_s1\", \"start\": 0, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"银翼杀手2049风格电影级一镜到底，无屏幕字幕。<Picture 1> 中的年轻记忆修复师在雨夜工坊轻轻擦拭悬浮的淡蓝记忆晶体，神情沉静，低沉温柔中文普通话自语：“二零四九年，这个世界上最昂贵的奢侈品，是亲手修好一段快要彻底褪色的珍贵记忆。”音效：柔和雨滴敲窗，深沉科幻氛围电子铺底。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g06_memory2049.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g06_s2\", \"start\": 136, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"无缝延续同一工坊机位与青橙电影光影，无屏幕字幕。<Picture 1> 中的记忆修复师缓缓戴上精密光学目镜凑近蓝色晶体，幽蓝光影映在眼眸闪烁，低沉克制中文继续说道：“刚才送来的这枚旧芯片，记忆碎片已经损坏了百分之八十，只剩下一句极其模糊的告别。”音效：目镜微机械声，温柔男声独白。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g06_memory2049.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g06_s3\", \"start\": 272, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"无缝延续同一机位，无屏幕字幕。<Picture 1> 中的记忆修复师手指轻触悬浮全息光幕微调频谱，璀璨淡蓝与暖金全息光尘如星河在空中绽放，他眼中流露欣慰微笑，轻声中文说道：“再小心校准最后一帧声波频率……你听，窗外的雨声回来了，她温柔的笑声也终于回来了。”音效：空灵全息光波校准声与远处隐约笑声。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g06_memory2049.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g06_s4\", \"start\": 408, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"无缝延续镜头轻推，无屏幕字幕。<Picture 1> 中的记忆修复师摘下光学目镜微微抬头望向窗外霓虹雨夜，暖橙台灯与蓝霓虹勾勒侧脸，神情温柔笃定，深情中文独白：“冰冷的技术或许永远留不住流逝的时间，但它能让深爱过的人，再一次清晰站在你面前。”音效：温暖大提琴情感升华，磁性男声。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g06_memory2049.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g06_s5\", \"start\": 544, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"无缝延续镜头至电影落幕，无屏幕字幕。<Picture 1> 中的记忆修复师轻轻将发出温暖金光的记忆晶体放进深色丝绒礼盒缓缓合上，抬头直视镜头露出治愈温柔微笑定格，轻声中文道：“这一段珍贵的记忆已经修复完成，故事圆满落幕。下一位远道而来的客人，请进。”音效：丝绒礼盒轻响与清脆门铃风铃余韵。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g06_memory2049.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}]}",
+      "bd_grp_advanced": "高级采样",
+      "steps": 4,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能",
+      "clear_vram_between_segments": false,
+      "clear_vram_before_refine": false,
+      "clear_vram_before_face_refine": true,
+      "cache_frames_codec": "raw",
+      "export_source_images": false,
+      "export_pre_face_refine": false,
+      "cache_name": "golden_g06_30s_memory2049",
+      "clear_vram_before_decode": false
+    }
+  },
+  "21": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "audio": [
+        "20",
+        1
+      ],
+      "fps": [
+        "20",
+        2
+      ]
+    }
+  },
+  "22": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "21",
+        0
+      ],
+      "filename_prefix": "golden_raw/g06_30s_memory2049",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

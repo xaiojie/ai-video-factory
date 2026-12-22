@@ -1,0 +1,136 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 1.0
+    }
+  },
+  "13": {
+    "class_type": "PathchSageAttentionKJ",
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "sage_attention": "auto",
+      "allow_compile": false
+    }
+  },
+  "14": {
+    "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+    "inputs": {
+      "model": [
+        "13",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "5": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "20": {
+    "class_type": "MiniMaxH3Director",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "video_vae": [
+        "5",
+        0
+      ],
+      "audio_vae": [
+        "6",
+        0
+      ],
+      "clip": [
+        "4",
+        0
+      ],
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 509202,
+      "frame_rate": 24.0,
+      "width": 704,
+      "height": 1280,
+      "ref_max_size": 1280,
+      "total_frames": 583,
+      "timeline_data": "{\"version\": 5, \"editMode\": \"segment\", \"timelineMode\": \"prompt_batch\", \"totalFrames\": 583, \"frameRate\": 24, \"width\": 704, \"height\": 1280, \"refMaxSize\": 1280, \"global\": {\"taskType\": \"r2v — 参考主体生视频(Reference to Video)\", \"prompt\": \"\", \"refs\": [], \"refAudios\": []}, \"output\": {\"mode\": \"fixed\", \"width\": 704, \"height\": 1280, \"maxExportFrames\": 0, \"exportMode\": \"all\", \"audioMode\": \"generate\", \"continuityEnabled\": true, \"continuityOverlapFrames\": 39, \"continuityMode\": \"guide\", \"continuityKeepTail\": false}, \"runSelectEnabled\": false, \"runSelection\": [], \"segments\": [{\"id\": \"g02_s1\", \"start\": 0, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"阳光通透现代工作室中近景，无屏幕字幕，无文字。<Picture 1> 中身穿象牙白真丝西装的中国女发言人自然微笑面对镜头，流利中文普通话演讲：“很多人一直问我，AI 视频真正走向大规模商业化落地，最难跨过的核心门槛究竟是什么？”近场高清领夹麦人声。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g02_spokeswoman.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g02_s2\", \"start\": 136, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"无缝延续同一工作室机位与柔美窗光，无屏幕字幕。<Picture 1> 中的女发言人微微前倾神情专注，手势自然，流利中文普通话继续阐述：“其实不是单镜头画质，而是超过二十秒的长镜头里，怎么做到人物绝不跑脸、音色绝不漂移。”高清领夹麦人声连贯自然。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g02_spokeswoman.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g02_s3\", \"start\": 272, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"无缝延续同一景别与灯光，无屏幕字幕。<Picture 1> 中的女发言人从容展开双手清晰讲解，流利中文普通话说道：“今天我们在本地用黄金短窗潜空间连续接力技术，让每一段画面和人声都在潜空间里丝滑衔接、浑然一体。”清晰领夹麦人声饱满连贯。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g02_spokeswoman.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}, {\"id\": \"g02_s4\", \"start\": 408, \"length\": 175, \"frameCount\": 175, \"durationSec\": 7.3, \"prompt\": \"无缝延续同一镜头至温暖收尾，无屏幕字幕。<Picture 1> 中的象牙白真丝西装女发言人露出自信温和的微笑，轻轻点头致意，流利中文普通话收尾：“整整二十四秒一镜到底，音画同步所见即所得，感谢观看，我们下个精彩镜头再见！”高清领夹麦人声温暖收尾。\", \"negativePrompt\": \"\", \"refs\": [{\"index\": 0, \"imageFile\": \"g02_spokeswoman.png\", \"type\": \"input\", \"subfolder\": \"\"}], \"refAudios\": [], \"refVideos\": [], \"continuityFromPrev\": true}]}",
+      "bd_grp_advanced": "高级采样",
+      "steps": 4,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "bd_grp_perf": "性能",
+      "clear_vram_between_segments": false,
+      "clear_vram_before_refine": false,
+      "clear_vram_before_face_refine": true,
+      "cache_frames_codec": "raw",
+      "export_source_images": false,
+      "export_pre_face_refine": false,
+      "cache_name": "golden_g02_24s_director",
+      "clear_vram_before_decode": false
+    }
+  },
+  "21": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "audio": [
+        "20",
+        1
+      ],
+      "fps": [
+        "20",
+        2
+      ]
+    }
+  },
+  "22": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "21",
+        0
+      ],
+      "filename_prefix": "golden_raw/g02_24s_director",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

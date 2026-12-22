@@ -14,8 +14,9 @@ profiles:
       - upscaler_lms_v0_1
       - flashvsr_v1_1_all
   5090d:
-    description: "NVIDIA RTX 5090D / 5090 32GB (Blackwell sm_120) — 原生 NVFP4 + INT8/FP8 满血生态"
+    description: "NVIDIA RTX 5090D / 5090 32GB (Blackwell sm_120) — INT8-ConvRot 文本编码器 + 满配生态 + RealESRGAN 稳帧超分"
     models:
+      - text_enc_qwen3vl_int8
       - text_enc_qwen3vl_nvfp4
       - dit_fl2va_pruned_int8
       - dit_ref2va_pruned_int8

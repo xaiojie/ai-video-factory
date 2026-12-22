@@ -1,0 +1,5 @@
+ComfyUI-FlashVSR                    8877fdd  https://github.com/1038lab/ComfyUI-FlashVSR.git
+ComfyUI-KJNodes                     01cec8f  https://github.com/kijai/ComfyUI-KJNodes.git
+ComfyUI-Manager                     152339e  https://github.com/ltdrdata/ComfyUI-Manager.git
+ComfyUI-VideoHelperSuite            079c7ab  https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git
+ComfyUI_MiniMaxH3_Director          6aad6da  https://github.com/AIMixer/ComfyUI_MiniMaxH3_Director.git
